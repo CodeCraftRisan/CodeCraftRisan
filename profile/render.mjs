@@ -440,7 +440,7 @@ for (const mode of ["dark", "light"]) {
       txt(
         35,
         50,
-        "0" + (i + 1) + " / " + (i ? "SOURCE" : "FEATURED"),
+        "0" + (i + 1) + " / " + (i > 1 ? "SOURCE" : "FEATURED"),
         21,
         hot,
       ) +
@@ -500,9 +500,15 @@ const git = "https://github.com/" + c.username;
 const md =
   [
     pic("header"),
-    `**Featured · [Meridian ERP](${git}/${c.projects[0][1]})** &nbsp; [Launch live demo →](${c.demo}) · [Test results](${git}/${c.projects[0][1]}/actions/workflows/ci.yml)
+    `**[Meridian ERP](${git}/${c.projects[0][1]})** &nbsp; [Launch ERP demo →](${c.demo}) · [Test results](${git}/${c.projects[0][1]}/actions/workflows/ci.yml)
 
-Choose **Admin** to issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks. No password needed. The free server may take a minute to wake up.`,
+As **Admin**, issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks.
+
+**[MedCore](${git}/${c.projects[1][1]})** &nbsp; [Launch MedCore demo →](${c.medcoreDemo}) · [Test results](${git}/medcore/actions/workflows/portal.yml)
+
+As **Patient**, book a visit and retry a declined payment. Switch to **Doctor** to see the confirmed visit on the schedule.
+
+_Both demos use fictional data and one-click sign-in. Allow about a minute for a sleeping server to start._`,
     pic("work"),
     ...[0, 2].map((i) =>
       [i, i + 1]

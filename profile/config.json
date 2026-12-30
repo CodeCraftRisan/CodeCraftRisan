@@ -4,28 +4,88 @@
   "role": "Backend & ERP developer",
   "location": "AUST · Bangladesh",
   "log": [
-    ["Dec 2026", "Shipped Meridian ERP with three demo roles"],
-    ["Nov 2026", "Built MedCore for concurrent appointment requests"],
-    ["Jan 2025", "Started the project management system"],
-    ["AUST", "Completed a BSc in Computer Science & Engineering"]
+    [
+      "Dec 2026",
+      "Shipped Meridian ERP with three demo roles"
+    ],
+    [
+      "Nov 2026",
+      "Built MedCore for concurrent appointment requests"
+    ],
+    [
+      "Jan 2025",
+      "Started the project management system"
+    ],
+    [
+      "AUST",
+      "Completed a BSc in Computer Science & Engineering"
+    ]
   ],
   "stack": [
-    ["TypeScript", "Typescript"],
-    ["Node.js", "Nodedotjs"],
-    ["Express", "Express"],
-    ["MongoDB", "Mongodb"],
-    ["Redis", "Redis"],
-    ["Docker", "Docker"],
-    ["Git", "Git"],
-    ["Actions", "Githubactions"],
-    ["PHP", "Php"],
-    ["Laravel", "Laravel"],
-    ["React", "React"],
-    ["Tailwind", "Tailwindcss"],
-    ["SQLite", "Sqlite"],
-    ["JavaScript", "Javascript"],
-    ["Python", "Python"],
-    ["Go", "Go"]
+    [
+      "TypeScript",
+      "Typescript"
+    ],
+    [
+      "Node.js",
+      "Nodedotjs"
+    ],
+    [
+      "Express",
+      "Express"
+    ],
+    [
+      "MongoDB",
+      "Mongodb"
+    ],
+    [
+      "Redis",
+      "Redis"
+    ],
+    [
+      "Docker",
+      "Docker"
+    ],
+    [
+      "Git",
+      "Git"
+    ],
+    [
+      "Actions",
+      "Githubactions"
+    ],
+    [
+      "PHP",
+      "Php"
+    ],
+    [
+      "Laravel",
+      "Laravel"
+    ],
+    [
+      "React",
+      "React"
+    ],
+    [
+      "Tailwind",
+      "Tailwindcss"
+    ],
+    [
+      "SQLite",
+      "Sqlite"
+    ],
+    [
+      "JavaScript",
+      "Javascript"
+    ],
+    [
+      "Python",
+      "Python"
+    ],
+    [
+      "Go",
+      "Go"
+    ]
   ],
   "projects": [
     [
@@ -67,17 +127,26 @@
   ],
   "demo": "https://meridian-erp-risan.onrender.com/demo",
   "links": [
-    ["GitHub", "Github", "https://github.com/CodeCraftRisan"],
+    [
+      "GitHub",
+      "Github",
+      "https://github.com/CodeCraftRisan"
+    ],
     [
       "Repositories",
       "Git",
       "https://github.com/CodeCraftRisan?tab=repositories"
     ],
-    ["ERP demo", "Laravel", "https://meridian-erp-risan.onrender.com/demo"],
     [
-      "API tests",
-      "Vitest",
-      "https://github.com/CodeCraftRisan/medcore/tree/main/apps/api/src/__tests__"
+      "ERP demo",
+      "Laravel",
+      "https://meridian-erp-risan.onrender.com/demo"
+    ],
+    [
+      "MedCore",
+      "Typescript",
+      "https://medcore-risan.onrender.com"
     ]
-  ]
+  ],
+  "medcoreDemo": "https://medcore-risan.onrender.com"
 }
