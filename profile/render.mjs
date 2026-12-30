@@ -500,6 +500,7 @@ const git = "https://github.com/" + c.username;
 const md =
   [
     pic("header"),
+    `<img align="right" width="128" src="./profile/risan-avatar.gif" alt="Risan's animated developer avatar">`,
     `**[Meridian ERP](${git}/${c.projects[0][1]})** &nbsp; [Launch ERP demo →](${c.demo}) · [Test results](${git}/${c.projects[0][1]}/actions/workflows/ci.yml)
 
 As **Admin**, issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks.
