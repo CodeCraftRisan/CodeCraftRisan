@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1120px;
+  padding: 0 4vw 6vw;
+  background:
+    radial-gradient(#301517 1px, transparent 1px) 0 0/18px 18px,
+    #090607;
+  color: #ffebe4;
+  font: 600 14px monospace;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  gap: 10px;
+}
+nav span {
+  color: #d7aca7;
+  font-size: 12px;
+}
+a,
+button {
+  color: #ff7979;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  background: #201011;
+  border: 1px solid #6f2629;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(8px, 1.2vw, 16px);
+}
+.panel {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.6vw;
+  grid-column: span 12;
+  transition:
+    box-shadow 0.2s,
+    transform 0.25s ease-out;
+}
+.col6 {
+  grid-column: span 6;
+}
+.col3 {
+  grid-column: span 3;
+}
+img {
+  width: 100%;
+  display: block;
+}
+.panel.active {
+  box-shadow:
+    0 0 0 1px #ff5656,
+    0 12px 48px #db142036;
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry))
+    translateY(-2px);
+}
+.active:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    180px circle at var(--x) var(--y),
+    #ff464637,
+    transparent
+  );
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #fdd9cb;
+}
+section {
+  display: none;
+}
+@media (max-width: 710px) {
+  nav span {
+    display: none;
+  }
+  nav {
+    font-size: 12px;
+  }
+  .col6 {
+    grid-column: span 12;
+  }
+  .col3 {
+    grid-column: span 6;
+  }
+  .panel {
+    border-radius: 10px;
+  }
+  .panel:has(section) img {
+    display: none;
+  }
+  section {
+    display: block;
+    background: #140a0b;
+    border: 1px solid #2e1a1c;
+    padding: 16px;
+    font: 600 13px/1.65 monospace;
+  }
+  strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  strong:before {
+    content: "■ ";
+    color: #ff5058;
+  }
+  b {
+    color: #ff7378;
+  }
+  p:last-child {
+    margin: 0;
+  }
+  section span {
+    display: inline-block;
+    padding: 4px 7px;
+    background: #311415;
+    border-radius: 5px;
+    color: #ffc4c4;
+    margin: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

@@ -1,6 +1,5 @@
 import fs from "node:fs";
-import { createHash } from "node:crypto";
-import sharp from "sharp";
+
 import * as icons from "simple-icons";
 import subset from "subset-font";
 import { XMLValidator } from "fast-xml-parser";
@@ -56,28 +55,7 @@ const fmt = (n) => n.toLocaleString("en-US");
 const font = fs.readFileSync(
   "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff",
 );
-const face = "profile/avatar.jpg",
-  custom = fs.existsSync(face);
-const photo = custom
-  ? face
-  : fs.existsSync("profile/data/photo")
-    ? "profile/data/photo"
-    : await (async () => {
-        const res = await fetch(
-          "https://github.com/" +
-            encodeURIComponent(c.username) +
-            ".png?size=420",
-        );
-        if (!res.ok) throw Error("Avatar " + res.status);
-        return Buffer.from(await res.arrayBuffer());
-      })();
-const pix = await sharp(photo)
-  .rotate()
-  .resize(40, 40, { position: "attention" })
-  .flatten({ background: "#fff" })
-  .greyscale()
-  .raw()
-  .toBuffer();
+const face = fs.readFileSync("profile/risan-avatar.gif").toString("base64");
 const glyphs = {
   A: [14, 17, 17, 31, 17, 17, 17],
   B: [30, 17, 17, 30, 17, 17, 30],
@@ -135,7 +113,7 @@ for (const mode of ["dark", "light"]) {
   const txt = (x, y, t, size = 24, col = ink, anchor = "start") =>
     `<text x="${x}" y="${y}" fill="${col}" font-size="${size}" text-anchor="${anchor}">${esc(t)}</text>`;
   const anim = (i, type = "pop") =>
-    `class="${type}" style="animation-delay:${Math.round(i)-3400}ms"`;
+    `class="${type}" style="animation-delay:${Math.round(i) - 3400}ms"`;
   const wrap = (s, i, type) => `<g ${anim(i, type)}>${s}</g>`;
   const logo = (id, x, y, w, color = ink) =>
     `<g transform="translate(${x} ${y}) scale(${w / 24})" fill="${color}"><path d="${icons["si" + id]?.path || "M2 2h20v20H2z"}"/></g>`;
@@ -164,35 +142,29 @@ for (const mode of ["dark", "light"]) {
       );
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(alt)}</title>
 <style>@font-face{font-family:JB;src:url(data:font/woff2;base64,${fonts.get(chars)}) format('woff2');font-weight:700}text{font-family:JB,monospace;font-weight:700}
-.noise{opacity:0}@media(prefers-reduced-motion:no-preference){
-.pop,.flip,.drop,.sweep,.line,.noise{animation:pop 12s infinite both;transform-box:fill-box;transform-origin:center}
+.noise{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.pop,.flip,.drop,.sweep,.line,.noise,.orbit,.flow{animation:pop 3.6s infinite ease-in-out;transform-box:fill-box;transform-origin:center}
 .flip{animation-name:flip}.drop{animation-name:drop}.sweep{animation-name:sweep}.line{animation-name:line;transform-origin:top}.noise{animation-name:noise}
-@keyframes pop{0%,100%{opacity:0;transform:scale(.45)}4%,87%{opacity:1;transform:scale(1)}}
-@keyframes flip{0%,100%{opacity:0;transform:scaleX(0)}5%,87%{opacity:1;transform:scaleX(1)}}
-@keyframes line{0%,100%{transform:scaleY(0)}13%,88%{transform:scaleY(1)}}
-@keyframes drop{0%,100%{opacity:0;transform:translateY(-20px)}4%,87%{opacity:1;transform:translateY(0)}}
-@keyframes noise{0%,100%{opacity:1}9%,87%{opacity:0}}
-@keyframes sweep{0%,100%{opacity:0}4%{opacity:1}10%{fill:${ink}}16%,88%{opacity:1;fill:${hot}}}
-}</style>${rect(1, 1, w - 2, h - 2, bg, 24, `stroke="${edge}" stroke-width="2"`)}${inner}</svg>`;
+.flow{animation:flow 4s infinite linear}.orbit{animation:orbit 5s infinite linear}
+@keyframes orbit{to{stroke-dashoffset:-1296}}
+@keyframes flow{0%{transform:translateX(-160px)}100%{transform:translateX(${w}px)}}
+@keyframes pop{0%,55%,100%{opacity:1}75%{opacity:.75;transform:translateY(-3px)}}
+@keyframes flip{0%,55%,100%{transform:translateY(0)}78%{transform:translateY(-7px);fill:${red}}}
+@keyframes line{50%{transform:scaleY(.93)}}
+@keyframes drop{0%,60%,100%{opacity:1}80%{opacity:.55;transform:translateY(-4px)}}
+@keyframes noise{0%,70%,100%{opacity:0}85%{opacity:.22}}
+@keyframes sweep{0%,60%,100%{fill:${hot}}78%{fill:${ink};transform:scale(.87)}}
+}</style>${rect(1, 1, w - 2, h - 2, bg, 24, `stroke="${edge}" stroke-width="2"`)}${inner}<g class="flow">${each(7, (i) => rect(i * 18, h - 8, 14, 4, hot, 2, `opacity="${(i + 1) / 9}"`))}</g></svg>`;
     const valid = XMLValidator.validate(svg);
     if (valid !== true) throw Error(JSON.stringify(valid));
     fs.writeFileSync(`${dir}/${id}-${mode}.svg`, svg);
     out[id] = alt;
   };
-  let s = each(40, (y) =>
-    wrap(
-      each(40, (x) => {
-        const v = pix[y * 40 + x],
-          idx = custom
-            ? Math.round(((255 - v) * 6) / 255)
-            : v > 225
-              ? 0
-              : Math.min(6, Math.ceil((240 - v) / 9));
-        return rect(42 + x * 8.5, 40 + y * 8.5, 7.3, 7.3, palette[idx], 1.45);
-      }),
-      y * 18,
-    ),
-  );
+  let s = `<defs><clipPath id="face"><rect x="45" y="45" width="330" height="330" rx="36"/></clipPath></defs>
+  <rect x="39" y="39" width="342" height="342" rx="42" fill="${red}" />
+  <image x="45" y="45" width="330" height="330" clip-path="url(#face)" href="data:image/gif;base64,${face}"/>
+  <rect x="39" y="39" width="342" height="342" rx="42" fill="none" stroke="${hot}" stroke-width="6" stroke-dasharray="96 1200" class="orbit"/>`;
   const step = Math.min(26, Math.floor(802 / (6 * c.name.length - 1))),
     cols = c.name.length * 6 - 1;
   s +=
@@ -232,21 +204,15 @@ for (const mode of ["dark", "light"]) {
   s += txt(440, 335, c.role, 35) + txt(440, 380, c.location, 26, muted);
   await card("header", 1280, 420, s, `${c.name} | ${c.role} | ${c.location}`);
   s =
-    title("git log --graph") +
-    txt(1235, 56, "HEAD -> main", 24, hot, "end") +
+    title("Milestones") +
+    txt(1235, 56, "AUST / CSE", 24, hot, "end") +
     rect(58, 106, 5, 177, red, 2, anim(0, "line"));
   c.log.forEach(([when, msg], i) => {
     const y = 115 + 57 * i;
     s += wrap(
       rect(50, y - 17, 21, 21, hot) +
-        txt(
-          98,
-          y,
-          createHash("sha1").update(msg).digest("hex").slice(0, 7),
-          23,
-          hot,
-        ) +
-        txt(248, y, msg, 25) +
+        txt(98, y, "0" + (i + 1), 23, hot) +
+        txt(176, y, msg, 25) +
         txt(1232, y, when, 23, muted, "end"),
       i * 315,
     );
@@ -429,7 +395,7 @@ for (const mode of ["dark", "light"]) {
     1280,
     96,
     title("Selected projects") +
-      txt(1230, 58, "04 / REPOSITORIES", 22, muted, "end") +
+      txt(1230, 58, "02 / REPOSITORIES", 22, muted, "end") +
       each(5, (i) =>
         rect(400 + 25 * i, 38, 17, 17, levels[i], 3, anim(i * 180)),
       ),
@@ -440,11 +406,11 @@ for (const mode of ["dark", "light"]) {
       txt(
         35,
         50,
-        "0" + (i + 1) + " / " + (i > 1 ? "SOURCE" : "FEATURED"),
+        "0" + (i + 1) + " / " + (i > 2 ? "SOURCE" : "LIVE DEMO"),
         21,
         hot,
       ) +
-      txt(592, 52, "+", 34, hot, "end") +
+      wrap(txt(592, 52, "↗", 34, hot, "end"), i * 110) +
       txt(35, 105, name, 37);
     const lines = [""];
     for (const word of desc.split(" ")) {
@@ -471,6 +437,34 @@ for (const mode of ["dark", "light"]) {
       name + " — " + desc + " " + [lang, ...tags].join(", "),
     );
   }
+  await card(
+    "enter",
+    1280,
+    104,
+    rect(2, 2, 1276, 100, red, 22) +
+      txt(44, 65, "Open interactive portfolio", 34, "#fff") +
+      txt(1232, 62, "MOVE / TAP   >>", 25, "#fff", "end"),
+    "Open interactive portfolio · Mouse and touch",
+  );
+  await card(
+    "intro",
+    1280,
+    146,
+    txt(
+      42,
+      60,
+      "CSE graduate from Ahsanullah University of Science and Technology.",
+      28,
+    ) +
+      txt(
+        42,
+        109,
+        "Open to backend, ERP implementation and application support roles.",
+        26,
+        muted,
+      ),
+    "AUST CSE graduate open to backend, ERP and application support roles",
+  );
   for (const [i, [label, id]] of c.links.entries()) {
     await card(
       "link" + i,
@@ -481,50 +475,36 @@ for (const mode of ["dark", "light"]) {
     );
   }
   s =
-    txt(41, 69, "$ git push origin main", 25) +
+    txt(41, 69, "$ git remote -v", 25) +
     each(27, (i) => rect(410 + i * 19, 49, 15, 18, hot, 3, anim(i * 57))) +
-    wrap(txt(1237, 69, "Everything up-to-date", 22, muted, "end"), 1620);
-  await card(
-    "footer",
-    1280,
-    116,
-    s,
-    "git push origin main · Everything up-to-date",
-  );
+    wrap(txt(1237, 69, "All repositories >>", 22, muted, "end"), 1620);
+  await card("footer", 1280, 116, s, "Browse all repositories");
 }
 const pic = (id, width = 100, url = "") => {
   const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="./${dir}/${id}-dark.svg"><img width="${width}%" src="./${dir}/${id}-light.svg" alt="${esc(out[id])}"></picture>`;
   return url ? `<a href="${esc(url)}">${img}</a>` : img;
 };
 const git = "https://github.com/" + c.username;
+const demos = [c.demo, c.medcoreDemo, "https://blockrelief-risan.onrender.com"];
 const md =
   [
-    pic("header"),
-    `<img align="right" width="128" src="./profile/risan-avatar.gif" alt="Risan's animated developer avatar">`,
-    `**[Meridian ERP](${git}/${c.projects[0][1]})** &nbsp; [Launch ERP demo →](${c.demo}) · [Test results](${git}/${c.projects[0][1]}/actions/workflows/ci.yml)
-
-As **Admin**, issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks.
-
-**[MedCore](${git}/${c.projects[1][1]})** &nbsp; [Launch MedCore demo →](${c.medcoreDemo}) · [Test results](${git}/medcore/actions/workflows/portal.yml)
-
-As **Patient**, book a visit and retry a declined payment. Switch to **Doctor** to see the confirmed visit on the schedule.
-
-_Both demos use fictional data and one-click sign-in. Allow about a minute for a sleeping server to start._`,
+    pic("header", 100, c.portfolio),
+    pic("enter", 100, c.portfolio),
+    pic("intro"),
     pic("work"),
     ...[0, 2].map((i) =>
       [i, i + 1]
-        .map((j) => pic("project" + j, 49, git + "/" + c.projects[j][1]))
+        .map((j) =>
+          pic("project" + j, 49, demos[j] || git + "/" + c.projects[j][1]),
+        )
         .join(" "),
     ),
-    `[Try MedCore’s booking and payment tests →](${git}/medcore#try-the-booking-and-payment-scenarios)
-
-I’m a CSE graduate from Ahsanullah University of Science and Technology. I’m open to early-career roles in backend development, ERP implementation and application support.`,
+    c.projects.map((p, i) => pic("link" + i, 23, git + "/" + p[1])).join(" "),
     pic("about"),
     pic("stack"),
     pic("stats", 49) + " " + pic("languages", 49),
     pic("calendar"),
-    c.links.map((l, i) => pic("link" + i, 23, l[2])).join(" "),
-    pic("footer"),
+    pic("footer", 100, git + "?tab=repositories"),
   ].join("\n\n") + "\n";
 fs.writeFileSync("README.md", md);
 console.log("Validated and built cards:", Object.keys(out).length * 2);

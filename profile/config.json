@@ -13,8 +13,8 @@
       "Built MedCore for concurrent appointment requests"
     ],
     [
-      "Jan 2025",
-      "Started the project management system"
+      "Thesis",
+      "Built BlockRelief with Hyperledger Fabric"
     ],
     [
       "AUST",
@@ -128,25 +128,22 @@
   "demo": "https://meridian-erp-risan.onrender.com/demo",
   "links": [
     [
-      "GitHub",
-      "Github",
-      "https://github.com/CodeCraftRisan"
+      "ERP code",
+      "Laravel"
     ],
     [
-      "Repositories",
-      "Git",
-      "https://github.com/CodeCraftRisan?tab=repositories"
+      "MedCore src",
+      "Typescript"
     ],
     [
-      "ERP demo",
-      "Laravel",
-      "https://meridian-erp-risan.onrender.com/demo"
+      "Relief src",
+      "Go"
     ],
     [
-      "MedCore",
-      "Typescript",
-      "https://medcore-risan.onrender.com"
+      "Dengue src",
+      "Python"
     ]
   ],
-  "medcoreDemo": "https://medcore-risan.onrender.com"
+  "medcoreDemo": "https://medcore-risan.onrender.com",
+  "portfolio": "https://codecraftrisan.onrender.com"
 }
