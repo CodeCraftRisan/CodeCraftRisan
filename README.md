@@ -1,8 +1,14 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><img width="100%" src="./profile/cards/header-light.svg" alt="RISAN | Backend &amp; ERP developer | AUST · Bangladesh"></picture>
 
-**Featured · [Meridian ERP](https://github.com/CodeCraftRisan/Project_Management_System)** &nbsp; [Launch live demo →](https://meridian-erp-risan.onrender.com/demo) · [Test results](https://github.com/CodeCraftRisan/Project_Management_System/actions/workflows/ci.yml)
+**[Meridian ERP](https://github.com/CodeCraftRisan/Project_Management_System)** &nbsp; [Launch ERP demo →](https://meridian-erp-risan.onrender.com/demo) · [Test results](https://github.com/CodeCraftRisan/Project_Management_System/actions/workflows/ci.yml)
 
-Choose **Admin** to issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks. No password needed. The free server may take a minute to wake up.
+As **Admin**, issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks.
+
+**[MedCore](https://github.com/CodeCraftRisan/medcore)** &nbsp; [Launch MedCore demo →](https://medcore-risan.onrender.com) · [Test results](https://github.com/CodeCraftRisan/medcore/actions/workflows/portal.yml)
+
+As **Patient**, book a visit and retry a declined payment. Switch to **Doctor** to see the confirmed visit on the schedule.
+
+_Both demos use fictional data and one-click sign-in. Allow about a minute for a sleeping server to start._
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/work-dark.svg"><img width="100%" src="./profile/cards/work-light.svg" alt="Selected projects"></picture>
 
@@ -18,10 +24,10 @@ I’m a CSE graduate from Ahsanullah University of Science and Technology. I’m
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img width="100%" src="./profile/cards/stack-light.svg" alt="TypeScript, Node.js, Express, MongoDB, Redis, Docker, Git, Actions, PHP, Laravel, React, Tailwind, SQLite, JavaScript, Python, Go"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 55, PRs 7, Issues 0, Stars 0, Repos 20"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Jupyter Notebook 68%, Python 10%, HTML 7%, JavaScript 5%, PHP 3%, Other 7%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 55, PRs 8, Issues 0, Stars 0, Repos 20"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Jupyter Notebook 68%, Python 10%, HTML 7%, JavaScript 5%, PHP 3%, Other 7%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/calendar-dark.svg"><img width="100%" src="./profile/cards/calendar-light.svg" alt="71 contributions. Current streak 1 days. Longest 2 days."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/calendar-dark.svg"><img width="100%" src="./profile/cards/calendar-light.svg" alt="72 contributions. Current streak 1 days. Longest 2 days."></picture>
 
-<a href="https://github.com/CodeCraftRisan"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link0-dark.svg"><img width="23%" src="./profile/cards/link0-light.svg" alt="GitHub"></picture></a> <a href="https://github.com/CodeCraftRisan?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link1-dark.svg"><img width="23%" src="./profile/cards/link1-light.svg" alt="Repositories"></picture></a> <a href="https://meridian-erp-risan.onrender.com/demo"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link2-dark.svg"><img width="23%" src="./profile/cards/link2-light.svg" alt="ERP demo"></picture></a> <a href="https://github.com/CodeCraftRisan/medcore/tree/main/apps/api/src/__tests__"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link3-dark.svg"><img width="23%" src="./profile/cards/link3-light.svg" alt="API tests"></picture></a>
+<a href="https://github.com/CodeCraftRisan"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link0-dark.svg"><img width="23%" src="./profile/cards/link0-light.svg" alt="GitHub"></picture></a> <a href="https://github.com/CodeCraftRisan?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link1-dark.svg"><img width="23%" src="./profile/cards/link1-light.svg" alt="Repositories"></picture></a> <a href="https://meridian-erp-risan.onrender.com/demo"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link2-dark.svg"><img width="23%" src="./profile/cards/link2-light.svg" alt="ERP demo"></picture></a> <a href="https://medcore-risan.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link3-dark.svg"><img width="23%" src="./profile/cards/link3-light.svg" alt="MedCore"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><img width="100%" src="./profile/cards/footer-light.svg" alt="git push origin main · Everything up-to-date"></picture>
