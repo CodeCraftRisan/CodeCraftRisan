@@ -1,7 +1,5 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><img width="100%" src="./profile/cards/header-light.svg" alt="RISAN | Backend &amp; ERP developer | AUST · Bangladesh"></picture>
 
-<img align="right" width="128" src="./profile/risan-avatar.gif" alt="Risan's animated developer avatar">
-
 **[Meridian ERP](https://github.com/CodeCraftRisan/Project_Management_System)** &nbsp; [Launch ERP demo →](https://meridian-erp-risan.onrender.com/demo) · [Test results](https://github.com/CodeCraftRisan/Project_Management_System/actions/workflows/ci.yml)
 
 As **Admin**, issue a webcam and trace it in the stock ledger. Switch to **Employee** to see personal tasks.
