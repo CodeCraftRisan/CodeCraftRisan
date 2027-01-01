@@ -38,9 +38,22 @@ function panel(id, span = 12, href = "") {
     : "";
   return `<${tag} class="panel col${span} ${id}" ${href ? 'href="' + href + '"' : ""}><img src="${file}" alt="${label}${alt}">${extra}</${tag}>`;
 }
+function showcase(p) {
+  const file = p.slug + ".webp";
+  fs.copyFileSync("portfolio/previews/" + file, "dist/" + file);
+  const action = p.slug === "signal" ? "View report" : "Live demo";
+  return `<article class="panel col6 showcase">
+    <a href="${p.live}" class="preview" aria-label="${p.name} · ${action}"><img width="640" height="365" src="${file}" alt="${p.name} preview"></a>
+    <div class="copy"><div class="area">${p.area}</div><h2>${p.name}</h2>
+    <p>${p.desc}</p><ul>${p.stack.map((t) => "<li>" + t + "</li>").join("")}</ul>
+    <div class="actions"><a href="${p.live}">${action} ↗</a><a href="${git}/${p.repo}">Source code ↗</a></div></div>
+  </article>`;
+}
 const content = [
   panel("header"),
   panel("intro"),
+  '<h1 class="work-title">Featured projects</h1>',
+  ...cfg.featured.map(showcase),
   panel("work"),
   ...cfg.projects.map((p, i) =>
     panel("project" + i, 6, demos[i] || git + "/" + p[1]),

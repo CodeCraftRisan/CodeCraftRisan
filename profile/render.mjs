@@ -230,7 +230,7 @@ for (const mode of ["dark", "light"]) {
       "flip",
     );
   });
-  await card("stack", 1280, 414, s, c.stack.map((t) => t[0]).join(", "));
+  await card("stack", 1280, 563, s, c.stack.map((t) => t[0]).join(", "));
   const labels = ["Commits", "PRs", "Issues", "Stars", "Repos"];
   s = title("GitHub activity", 630);
   d.stats.forEach((n, i) => {
@@ -394,19 +394,35 @@ for (const mode of ["dark", "light"]) {
     "work",
     1280,
     96,
-    title("Selected projects") +
+    title("More projects") +
       txt(1230, 58, "02 / REPOSITORIES", 22, muted, "end") +
       each(5, (i) =>
         rect(400 + 25 * i, 38, 17, 17, levels[i], 3, anim(i * 180)),
       ),
-    "Selected projects",
+    "More projects",
   );
-  for (const [i, [name, repo, desc, lang, ...tags]] of c.projects.entries()) {
+  await card(
+    "featured",
+    1280,
+    96,
+    title("Featured projects") +
+      txt(1230, 58, "01 / LIVE WORK", 22, muted, "end"),
+    "Featured projects",
+  );
+  const entries = [
+    ...c.projects,
+    ...c.featured.map((p) => [p.name, p.repo, p.desc, ...p.stack]),
+  ];
+  for (const [i, [name, repo, desc, lang, ...tags]] of entries.entries()) {
+    const feature = c.featured[i - c.projects.length];
     s =
       txt(
         35,
         50,
-        "0" + (i + 1) + " / " + (i > 2 ? "SOURCE" : "LIVE DEMO"),
+        feature
+          ? feature.area.toUpperCase() +
+              (feature.slug === "signal" ? " / REPORT" : " / LIVE DEMO")
+          : "0" + (i + 1) + " / " + (i > 2 ? "SOURCE" : "LIVE DEMO"),
         21,
         hot,
       ) +
@@ -465,7 +481,14 @@ for (const mode of ["dark", "light"]) {
       ),
     "AUST CSE graduate open to backend, ERP and application support roles",
   );
-  for (const [i, [label, id]] of c.links.entries()) {
+  const sources = [
+    ...c.links,
+    ...c.featured.map((p) => [
+      p.slug[0].toUpperCase() + p.slug.slice(1) + " code",
+      p.icon,
+    ]),
+  ];
+  for (const [i, [label, id]] of sources.entries()) {
     await card(
       "link" + i,
       300,
@@ -491,6 +514,16 @@ const md =
     pic("header", 100, c.portfolio),
     pic("enter", 100, c.portfolio),
     pic("intro"),
+    pic("featured"),
+    ...[0, 2].map((i) =>
+      c.featured
+        .slice(i, i + 2)
+        .map((p, k) => pic("project" + (c.projects.length + i + k), 49, p.live))
+        .join(" "),
+    ),
+    c.featured
+      .map((p, i) => pic("link" + (c.links.length + i), 24, git + "/" + p.repo))
+      .join(" "),
     pic("work"),
     ...[0, 2].map((i) =>
       [i, i + 1]

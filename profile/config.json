@@ -5,12 +5,12 @@
   "location": "AUST · Bangladesh",
   "log": [
     [
-      "Dec 2026",
-      "Shipped Meridian ERP with three demo roles"
+      "Jan 2027",
+      "Launched Forma, Relay, Prism and Signal QA"
     ],
     [
-      "Nov 2026",
-      "Built MedCore for concurrent appointment requests"
+      "Dec 2026",
+      "Built Meridian ERP and MedCore"
     ],
     [
       "Thesis",
@@ -22,6 +22,38 @@
     ]
   ],
   "stack": [
+    [
+      "Java",
+      "Openjdk"
+    ],
+    [
+      "Spring",
+      "Springboot"
+    ],
+    [
+      ".NET",
+      "Dotnet"
+    ],
+    [
+      "PostgreSQL",
+      "Postgresql"
+    ],
+    [
+      "React",
+      "React"
+    ],
+    [
+      "Python",
+      "Python"
+    ],
+    [
+      "Selenium",
+      "Selenium"
+    ],
+    [
+      "Docker",
+      "Docker"
+    ],
     [
       "TypeScript",
       "Typescript"
@@ -43,10 +75,6 @@
       "Redis"
     ],
     [
-      "Docker",
-      "Docker"
-    ],
-    [
       "Git",
       "Git"
     ],
@@ -63,28 +91,32 @@
       "Laravel"
     ],
     [
-      "React",
-      "React"
-    ],
-    [
-      "Tailwind",
-      "Tailwindcss"
-    ],
-    [
       "SQLite",
       "Sqlite"
+    ],
+    [
+      "Go",
+      "Go"
     ],
     [
       "JavaScript",
       "Javascript"
     ],
     [
-      "Python",
-      "Python"
+      "Tailwind",
+      "Tailwindcss"
     ],
     [
-      "Go",
-      "Go"
+      "HTML",
+      "Html5"
+    ],
+    [
+      "CSS",
+      "Css"
+    ],
+    [
+      "npm",
+      "Npm"
     ]
   ],
   "projects": [
@@ -145,5 +177,67 @@
     ]
   ],
   "medcoreDemo": "https://medcore-risan.onrender.com",
-  "portfolio": "https://codecraftrisan.onrender.com"
+  "portfolio": "https://codecraftrisan.onrender.com",
+  "featured": [
+    {
+      "slug": "forma",
+      "name": "Forma Commerce",
+      "repo": "Forma-Commerce",
+      "live": "https://forma-commerce-risan.onrender.com/",
+      "area": "E-commerce",
+      "desc": "Place a demo order, switch to admin and track stock through fulfilment.",
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "React",
+        "PostgreSQL"
+      ],
+      "icon": "Springboot"
+    },
+    {
+      "slug": "relay",
+      "name": "Relay IT Helpdesk",
+      "repo": "Relay-IT-Helpdesk",
+      "live": "https://relay-it-risan.onrender.com/",
+      "area": "IT operations",
+      "desc": "Assign tickets, issue devices and export SLA reports to Excel or PDF.",
+      "stack": [
+        "C#",
+        "ASP.NET Core",
+        "React",
+        "SQL Server"
+      ],
+      "icon": "Dotnet"
+    },
+    {
+      "slug": "prism",
+      "name": "Prism BI Dashboard",
+      "repo": "Prism-BI-Dashboard",
+      "live": "https://prism-bi-risan.onrender.com/",
+      "area": "Business intelligence",
+      "desc": "Compare sales and margins across six districts and inspect each order.",
+      "stack": [
+        "Python",
+        "SQLite",
+        "React",
+        "SVG"
+      ],
+      "icon": "Python"
+    },
+    {
+      "slug": "signal",
+      "name": "Signal QA Automation",
+      "repo": "Signal-QA-Automation",
+      "live": "https://signal-qa-risan.onrender.com/",
+      "area": "Quality assurance",
+      "desc": "Inspect 21 regression checks across Relay and Prism in a recorded CI run.",
+      "stack": [
+        "Playwright",
+        "Selenium",
+        "REST",
+        "CI"
+      ],
+      "icon": "Selenium"
+    }
+  ]
 }

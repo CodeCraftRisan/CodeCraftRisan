@@ -67,6 +67,7 @@ document.documentElement.addEventListener("pointerleave", clear);
 window.addEventListener("scroll", clear, { passive: true });
 function motion(off) {
   paused = off;
+  document.body.classList.toggle("paused", off);
   button.textContent = off ? "Play motion" : "Pause motion";
   if (off) {
     clear();
@@ -74,7 +75,13 @@ function motion(off) {
   }
   for (const card of cards) {
     const img = card.querySelector("img");
-    if (!img.complete || !img.naturalWidth) continue;
+    if (
+      !img ||
+      card.classList.contains("showcase") ||
+      !img.complete ||
+      !img.naturalWidth
+    )
+      continue;
     if (paused) {
       const still = document.createElement("canvas");
       still.width = img.naturalWidth;
