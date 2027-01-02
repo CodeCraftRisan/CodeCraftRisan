@@ -24,8 +24,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img width="100%" src="./profile/cards/stack-light.svg" alt="Java, Spring, .NET, PostgreSQL, React, Python, Selenium, Docker, TypeScript, Node.js, Express, MongoDB, Redis, Git, Actions, PHP, Laravel, SQLite, Go, JavaScript, Tailwind, HTML, CSS, npm"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 85, PRs 13, Issues 0, Stars 0, Repos 24"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Jupyter Notebook 66%, Python 10%, HTML 7%, JavaScript 5%, TypeScript 3%, Other 9%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 85, PRs 13, Issues 0, Stars 0, Repos 24"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Jupyter Notebook 65%, Python 10%, HTML 7%, JavaScript 6%, TypeScript 3%, Other 9%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/calendar-dark.svg"><img width="100%" src="./profile/cards/calendar-light.svg" alt="111 contributions. Current streak 3 days. Longest 3 days."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/calendar-dark.svg"><img width="100%" src="./profile/cards/calendar-light.svg" alt="111 contributions. Current streak 0 days. Longest 3 days."></picture>
 
 <a href="https://github.com/CodeCraftRisan?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><img width="100%" src="./profile/cards/footer-light.svg" alt="Browse all repositories"></picture></a>
